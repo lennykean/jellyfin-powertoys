@@ -39,9 +39,9 @@ public sealed class TemplateCatalog
         return new TemplateCatalog([.. templates.OrderBy(template => template.Id, StringComparer.Ordinal)]);
     }
 
-    public Template? Find(string? id, string kind, string audience)
+    public Template? Find(string? id, string kind)
     {
-        return Pool(kind, audience).FirstOrDefault(template => template.Id == id);
+        return Available(kind).FirstOrDefault(template => template.Id == id);
     }
 
     public Template Pick(string kind, string audience, IReadOnlyCollection<Template> excluded)
@@ -54,7 +54,13 @@ public sealed class TemplateCatalog
 
     private IEnumerable<Template> Pool(string kind, string audience)
     {
-        return All.Where(template => template.IsValid && template.Audience == audience && template.Bases.ContainsKey(kind));
+        return Available(kind).Where(template => template.Audience == audience);
+    }
+
+    private IEnumerable<Template> Available(string kind)
+    {
+        return All.Where(template => template.IsValid && template.Bases.ContainsKey(kind) &&
+            (kind == Template.IndividualKind || template.Audience == Template.GeneralAudience));
     }
 
     private static void AddCustom(

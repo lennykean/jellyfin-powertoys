@@ -127,7 +127,7 @@
           };
 
           const templateOptions = (offered, saved) => {
-            const options = [[randomTemplate, "Random"]].concat(offered.map((t) => [t.Id, t.Name]));
+            const options = [[randomTemplate, "Random"]].concat(offered.map((t) => [t.Id, t.IsForKids ? t.Name + " (Kids)" : t.Name]));
             // Without the template list, a saved template stays selectable so that saving keeps it.
             return templatesLoaded || saved === randomTemplate ? options : options.concat([[saved, saved]]);
           };
@@ -177,12 +177,6 @@
               select.parentNode.inert = !fieldOf(row, "generate").checked;
             }
           };
-          const setUserTemplateOptions = (row, value) => {
-            const demographic = fieldOf(row, "demographic");
-            const isKid = demographic.value === "auto" ? demographic.dataset.kidByRating === "true" : demographic.value === "kid";
-            setOptions(fieldOf(row, "template"), templateOptions(templates.filter((t) => t.HasIndividualVideo && t.IsForKids === isKid), value), value);
-          };
-
           const renderVideoRows = (users, config) => {
             const container = document.querySelector("#VideoRows");
             container.innerHTML = "";
@@ -202,7 +196,6 @@
               addCell(row, "2", user.Name);
               addCheckbox(row, user.Name).checked = settings.Generate;
               const demographic = addSelect(row, "demographic", user.Name);
-              demographic.dataset.kidByRating = isKidByRating(user);
               setOptions(
                 demographic,
                 [
@@ -212,8 +205,15 @@
                 ],
                 settings.IsKid === true ? "kid" : settings.IsKid === false ? "adult" : "auto",
               );
-              addSelect(row, "template", user.Name);
-              setUserTemplateOptions(row, settings.TemplateId || randomTemplate);
+              const template = settings.TemplateId || randomTemplate;
+              setOptions(
+                addSelect(row, "template", user.Name),
+                templateOptions(
+                  templates.filter((t) => t.HasIndividualVideo),
+                  template,
+                ),
+                template,
+              );
               setRowEnabled(row);
             }
 
@@ -223,7 +223,10 @@
             addCell(row, "2", "");
             setOptions(
               addSelect(row, "template", "Everyone Together"),
-              templateOptions(templates.filter((t) => t.HasServerVideo && !t.IsForKids), config.ServerTemplateId || randomTemplate),
+              templateOptions(
+                templates.filter((t) => t.HasServerVideo && !t.IsForKids),
+                config.ServerTemplateId || randomTemplate,
+              ),
               config.ServerTemplateId || randomTemplate,
             );
             setRowEnabled(row);
@@ -233,8 +236,6 @@
             const row = e.target.closest("[data-row]");
             if (e.target.dataset.field === "generate") {
               setRowEnabled(row);
-            } else if (e.target.dataset.field === "demographic") {
-              setUserTemplateOptions(row, fieldOf(row, "template").value);
             }
           });
 

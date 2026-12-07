@@ -92,14 +92,13 @@ public class WrapProducer(
         var kind = user is null ? Template.ServerKind : Template.IndividualKind;
         var audience = context.Me is { IsKid: true } ? Template.KidsAudience : Template.GeneralAudience;
         var chosenTemplateId = user is null ? run.ServerTemplateId : run.TemplateChoices.GetValueOrDefault(user.Id);
-        var chosen = run.TemplateCatalog.Find(chosenTemplateId, kind, audience);
+        var chosen = run.TemplateCatalog.Find(chosenTemplateId, kind);
         if (chosenTemplateId is not null && chosen is null)
         {
             logger.LogWarning(
-                "The Jellywrap template {Id} chosen for {Name} is not a valid {Audience} template with a {Kind} video; using a random one",
+                "The Jellywrap template {Id} chosen for {Name} is not available for a {Kind} video; using a random one",
                 chosenTemplateId,
                 name,
-                audience,
                 kind);
         }
 
