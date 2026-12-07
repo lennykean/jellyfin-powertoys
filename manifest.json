@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
       {
+        "version": "1.4.3.0",
+        "changelog": "improve jellytag ui",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.3.0/JellyfinPowertoys.CastCurator.zip",
+        "checksum": "f1cec95073939cca05940cbc8c3f11f8",
+        "timestamp": "2026-12-04T07:21:49Z"
+      },
+      {
         "version": "1.4.2.0",
         "changelog": "harden jellywrap against catastrophic errors from bad input and interruptions",
         "targetAbi": "12.1.0.0",
@@ -195,6 +203,14 @@
     "overview": "Automatically organize your library by studio.",
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
+      {
+        "version": "1.4.3.0",
+        "changelog": "improve jellytag ui",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.3.0/JellyfinPowertoys.StudioCurator.zip",
+        "checksum": "e89b8b02d67244d85aa2109da82eb4cd",
+        "timestamp": "2026-12-04T07:21:49Z"
+      },
       {
         "version": "1.4.2.0",
         "changelog": "harden jellywrap against catastrophic errors from bad input and interruptions",
@@ -383,6 +399,14 @@
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
       {
+        "version": "1.4.3.0",
+        "changelog": "improve jellytag ui",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.3.0/JellyfinPowertoys.PrivacyMode.zip",
+        "checksum": "f610bac5686e45835f577de376749986",
+        "timestamp": "2026-12-04T07:21:49Z"
+      },
+      {
         "version": "1.4.2.0",
         "changelog": "harden jellywrap against catastrophic errors from bad input and interruptions",
         "targetAbi": "12.1.0.0",
@@ -569,6 +593,14 @@
     "overview": "Enables playback of remote trailers from any source.",
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
+      {
+        "version": "1.4.3.0",
+        "changelog": "improve jellytag ui",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.3.0/JellyfinPowertoys.RemoteTrailers.zip",
+        "checksum": "d2679abdd0ff88bad74f0d381f5fe9e8",
+        "timestamp": "2026-12-04T07:21:50Z"
+      },
       {
         "version": "1.4.2.0",
         "changelog": "harden jellywrap against catastrophic errors from bad input and interruptions",
@@ -757,6 +789,14 @@
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
       {
+        "version": "1.4.3.0",
+        "changelog": "improve jellytag ui",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.3.0/JellyfinPowertoys.ThumbnailPreviews.zip",
+        "checksum": "f21aa19a8bf41512a4928e4f74722b08",
+        "timestamp": "2026-12-04T07:21:49Z"
+      },
+      {
         "version": "1.4.2.0",
         "changelog": "harden jellywrap against catastrophic errors from bad input and interruptions",
         "targetAbi": "12.1.0.0",
@@ -943,6 +983,14 @@
     "overview": "Cleans up the \"Continue Watching\" history after a specified time period.",
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
+      {
+        "version": "1.4.3.0",
+        "changelog": "improve jellytag ui",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.3.0/JellyfinPowertoys.WatchHistoryJanitor.zip",
+        "checksum": "b37b04f020e761ec83fa04cb687c49b4",
+        "timestamp": "2026-12-04T07:21:49Z"
+      },
       {
         "version": "1.4.2.0",
         "changelog": "harden jellywrap against catastrophic errors from bad input and interruptions",
@@ -1131,6 +1179,14 @@
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
       {
+        "version": "1.4.3.0",
+        "changelog": "improve jellytag ui",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.3.0/JellyfinPowertoys.JellyTag.zip",
+        "checksum": "28ff901a8e19d2240c8c59db57205d39",
+        "timestamp": "2026-12-04T07:21:49Z"
+      },
+      {
         "version": "1.4.2.0",
         "changelog": "harden jellywrap against catastrophic errors from bad input and interruptions",
         "targetAbi": "12.1.0.0",
@@ -1261,6 +1317,14 @@
     "overview": "A Spotify Wrapped style video of Jellyfin's usage over the year.",
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
+      {
+        "version": "1.4.3.0",
+        "changelog": "improve jellytag ui",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.3.0/JellyfinPowertoys.Jellywrap.zip",
+        "checksum": "228d7ab0094b82752285281d94817bc3",
+        "timestamp": "2026-12-04T07:21:50Z"
+      },
       {
         "version": "1.4.2.0",
         "changelog": "harden jellywrap against catastrophic errors from bad input and interruptions",
