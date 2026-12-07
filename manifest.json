@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
       {
+        "version": "1.4.4.0",
+        "changelog": "Merge branch 'main' of https://github.com/lennykean/jellyfin-powertoys",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.4.0/JellyfinPowertoys.CastCurator.zip",
+        "checksum": "e441120d9c83087b7b99c5f82d1d8140",
+        "timestamp": "2026-12-07T02:24:40Z"
+      },
+      {
         "version": "1.4.3.0",
         "changelog": "improve jellytag ui",
         "targetAbi": "12.1.0.0",
@@ -203,6 +211,14 @@
     "overview": "Automatically organize your library by studio.",
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
+      {
+        "version": "1.4.4.0",
+        "changelog": "Merge branch 'main' of https://github.com/lennykean/jellyfin-powertoys",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.4.0/JellyfinPowertoys.StudioCurator.zip",
+        "checksum": "0e029d4fa7046f5f624a9f92c94dd7c0",
+        "timestamp": "2026-12-07T02:24:40Z"
+      },
       {
         "version": "1.4.3.0",
         "changelog": "improve jellytag ui",
@@ -399,6 +415,14 @@
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
       {
+        "version": "1.4.4.0",
+        "changelog": "Merge branch 'main' of https://github.com/lennykean/jellyfin-powertoys",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.4.0/JellyfinPowertoys.PrivacyMode.zip",
+        "checksum": "129983a2da93676f66945b833142b661",
+        "timestamp": "2026-12-07T02:24:40Z"
+      },
+      {
         "version": "1.4.3.0",
         "changelog": "improve jellytag ui",
         "targetAbi": "12.1.0.0",
@@ -593,6 +617,14 @@
     "overview": "Enables playback of remote trailers from any source.",
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
+      {
+        "version": "1.4.4.0",
+        "changelog": "Merge branch 'main' of https://github.com/lennykean/jellyfin-powertoys",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.4.0/JellyfinPowertoys.RemoteTrailers.zip",
+        "checksum": "de6787bce8a6d07576e6b47494d025ed",
+        "timestamp": "2026-12-07T02:24:40Z"
+      },
       {
         "version": "1.4.3.0",
         "changelog": "improve jellytag ui",
@@ -789,6 +821,14 @@
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
       {
+        "version": "1.4.4.0",
+        "changelog": "Merge branch 'main' of https://github.com/lennykean/jellyfin-powertoys",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.4.0/JellyfinPowertoys.ThumbnailPreviews.zip",
+        "checksum": "fcb3577ffb86c68268fcfc0802c4b087",
+        "timestamp": "2026-12-07T02:24:40Z"
+      },
+      {
         "version": "1.4.3.0",
         "changelog": "improve jellytag ui",
         "targetAbi": "12.1.0.0",
@@ -983,6 +1023,14 @@
     "overview": "Cleans up the \"Continue Watching\" history after a specified time period.",
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
+      {
+        "version": "1.4.4.0",
+        "changelog": "Merge branch 'main' of https://github.com/lennykean/jellyfin-powertoys",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.4.0/JellyfinPowertoys.WatchHistoryJanitor.zip",
+        "checksum": "ec4b26361b7291c4950c583a21d8cbf2",
+        "timestamp": "2026-12-07T02:24:40Z"
+      },
       {
         "version": "1.4.3.0",
         "changelog": "improve jellytag ui",
@@ -1179,6 +1227,14 @@
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
       {
+        "version": "1.4.4.0",
+        "changelog": "Merge branch 'main' of https://github.com/lennykean/jellyfin-powertoys",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.4.0/JellyfinPowertoys.JellyTag.zip",
+        "checksum": "01464c754024e01665ffbda13d4592f5",
+        "timestamp": "2026-12-07T02:24:40Z"
+      },
+      {
         "version": "1.4.3.0",
         "changelog": "improve jellytag ui",
         "targetAbi": "12.1.0.0",
@@ -1317,6 +1373,14 @@
     "overview": "A Spotify Wrapped style video of Jellyfin's usage over the year.",
     "imageUrl": "https://raw.githubusercontent.com/lennykean/jellyfin-powertoys/main/logo.png",
     "versions": [
+      {
+        "version": "1.4.4.0",
+        "changelog": "Merge branch 'main' of https://github.com/lennykean/jellyfin-powertoys",
+        "targetAbi": "12.1.0.0",
+        "sourceUrl": "https://github.com/lennykean/jellyfin-powertoys/releases/download/v1.4.4.0/JellyfinPowertoys.Jellywrap.zip",
+        "checksum": "5c3bab0e0703b96d0b677db3e82b7759",
+        "timestamp": "2026-12-07T02:24:40Z"
+      },
       {
         "version": "1.4.3.0",
         "changelog": "improve jellytag ui",
