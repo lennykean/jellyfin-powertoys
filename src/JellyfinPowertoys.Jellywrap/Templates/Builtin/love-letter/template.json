@@ -299,7 +299,7 @@
                             {
                               "id": "title",
                               "type": "text",
-                              "text": "your {{year}} on Jellyfin",
+                              "text": "your {{year}} on {{brand.name}}",
                               "x": 960,
                               "y": 550,
                               "size": 116,
@@ -534,7 +534,7 @@
                 ]
               },
               "children": [
-                { "id": "with", "type": "text", "text": "{{unit}} with Jellyfin{{hasDays | then:\" —\",\".\"}}", "x": 262, "y": 750, "size": 110, "font": "serif", "color": "wine" }
+                { "id": "with", "type": "text", "text": "{{unit}} with {{brand.name}}{{hasDays | then:\" —\",\".\"}}", "x": 262, "y": 750, "size": 110, "font": "serif", "color": "wine" }
               ]
             },
             {
@@ -3299,7 +3299,7 @@
                             {
                               "id": "name",
                               "type": "text",
-                              "text": "{{server.possessive}}",
+                              "text": "{{brand.wrap}}",
                               "x": 400,
                               "y": 340,
                               "size": 160,
@@ -3333,7 +3333,7 @@
                             {
                               "id": "title",
                               "type": "text",
-                              "text": "{{year}} on Jellyfin",
+                              "text": "{{year}}",
                               "x": 960,
                               "y": 550,
                               "size": 116,

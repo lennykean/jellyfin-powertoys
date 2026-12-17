@@ -46,7 +46,7 @@ public class WrapProducer(
             DateTimeOffset.UtcNow,
             configuration.UserSettings,
             cancellationToken);
-        var wrapYear = WrapYear.Build(source);
+        var wrapYear = WrapYear.Build(source with { Brand = Brand.From(configuration) });
         var catalog = TemplateCatalog.Load(applicationPaths.GetJellywrapTemplatesPath(configuration.CustomTemplateFolder));
         foreach (var template in catalog.All.Where(t => t.Errors.Count > 0))
         {

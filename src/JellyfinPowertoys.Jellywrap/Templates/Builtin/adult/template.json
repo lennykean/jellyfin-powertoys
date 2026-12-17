@@ -33,7 +33,7 @@
           "maxWidth": 1600,
           "y2": 600,
           "in": "fade-up",
-          "text": "{{me.name}}, your {{year}} on Jellyfin"
+          "text": "{{me.name}}, your {{year}} on {{brand.name}}"
         }
       ]
     },
@@ -57,7 +57,7 @@
           "maxWidth": 1600,
           "y2": 580,
           "in": "fade-up",
-          "text": "You spent {{me.totals.hours | hours:\"number\"}} hours with Jellyfin, that's {{me.totals.days | days}}."
+          "text": "You spent {{me.totals.hours | hours:\"number\"}} hours with {{brand.name}}, that's {{me.totals.days | days}}."
         }
       ]
     },

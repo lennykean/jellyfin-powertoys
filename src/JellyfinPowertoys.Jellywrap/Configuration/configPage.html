@@ -69,6 +69,15 @@
             <div id="VideoRows" style="margin-bottom: 1.8em"></div>
 
             <div class="inputContainer">
+              <input id="BrandName" type="text" is="emby-input" label="Server brand name" placeholder="Jellyfin" />
+              <div class="fieldDescription">Shown in the videos instead of "Jellyfin". Leave empty for "Jellyfin".</div>
+            </div>
+            <div class="inputContainer">
+              <input id="WrapName" type="text" is="emby-input" label="Wrap name" placeholder="Jellywrap" />
+              <div class="fieldDescription">Name of the videos, their collection and library, and the server video title. Leave empty for "Jellywrap".</div>
+            </div>
+
+            <div class="inputContainer">
               <input id="CustomTemplateFolder" type="text" is="emby-input" label="Custom Template Folder" />
             </div>
             <button id="AddStarterTemplate" is="emby-button" type="button" class="raised block emby-button" style="margin-bottom: 1.8em; display: none">
@@ -274,6 +283,8 @@
                 document.querySelector("#GenerationDay").value = config.GenerationDay;
                 document.querySelector("#IndividualVisibleToAll").checked = config.IndividualVisibleToAll;
                 document.querySelector("#CustomTemplateFolder").value = config.CustomTemplateFolder || "";
+                document.querySelector("#BrandName").value = config.BrandName || "";
+                document.querySelector("#WrapName").value = config.WrapName || "";
                 setOptions(
                   document.querySelector("#Year"),
                   years.map((year) => [String(year), String(year)]),
@@ -311,6 +322,8 @@
               config.GenerateServerVideo = fieldOf(everyone, "generate").checked;
               config.ServerTemplateId = fieldOf(everyone, "template").value || null;
               config.CustomTemplateFolder = document.querySelector("#CustomTemplateFolder").value.trim() || null;
+              config.BrandName = document.querySelector("#BrandName").value.trim() || null;
+              config.WrapName = document.querySelector("#WrapName").value.trim() || null;
 
               ApiClient.updatePluginConfiguration(JellywrapConfig.pluginUniqueId, config)
                 .then((result) => {

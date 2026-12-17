@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 using Jellyfin.Data.Enums;
 
+using JellyfinPowertoys.Jellywrap.Configuration;
+using JellyfinPowertoys.Jellywrap.Context;
+
 using MediaBrowser.Controller.Collections;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Movies;
@@ -19,9 +22,9 @@ namespace JellyfinPowertoys.Jellywrap.Library;
 public sealed class WrapCollections(
     ILibraryManager libraryManager,
     ICollectionManager collectionManager,
-    IProviderManager providerManager)
+    IProviderManager providerManager,
+    PluginConfigurationStore configurationStore)
 {
-    private const string NamePrefix = "Jellywrap";
     private const string LogoResourceName = "logo.png";
 
     internal async Task AddAsync(
@@ -64,6 +67,8 @@ public sealed class WrapCollections(
         await collection.UpdateToRepositoryAsync(ItemUpdateType.ImageUpdate, cancellationToken);
     }
 
+    private string NamePrefix => Brand.From(configurationStore.Current).Wrap;
+
     internal void DeleteAll()
     {
         var query = new InternalItemsQuery
@@ -71,7 +76,7 @@ public sealed class WrapCollections(
             IncludeItemTypes = [BaseItemKind.BoxSet],
             Recursive = true,
         };
-        var collections = libraryManager.GetItemList(query).Where(c => Regex.IsMatch(c.Name, $@"^{NamePrefix} \d+$"));
+        var collections = libraryManager.GetItemList(query).Where(c => Regex.IsMatch(c.Name, $@"^{Regex.Escape(NamePrefix)} \d+$"));
         foreach (var collection in collections)
         {
             libraryManager.DeleteItem(collection, new DeleteOptions { DeleteFileLocation = true });

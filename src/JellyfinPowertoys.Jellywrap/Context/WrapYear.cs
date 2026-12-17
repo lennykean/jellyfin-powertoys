@@ -54,7 +54,7 @@ internal sealed class WrapYear
 
         (IReadOnlyList<UserStats> Users, GroupStats Groups, ServerStats Stats) ServerFor(Func<MediaItem, bool> isVisible)
         {
-            var calculator = new StatsCalculator(itemIndex, source.Year, isVisible);
+            var calculator = new StatsCalculator(itemIndex, source.Year, isVisible, source.Brand);
             var inServerOrder = included
                 .Select(u => calculator.User(u, IsKid(u), [.. byUser[u.Id]], [.. priorByUser[u.Id]]))
                 .ToList();
@@ -75,7 +75,8 @@ internal sealed class WrapYear
                 server.Users,
                 server.Groups,
                 me,
-                me is null ? null : Compare(me, server.Users, server.Groups, server.Stats));
+                me is null ? null : Compare(me, server.Users, server.Groups, server.Stats),
+                source.Brand);
         }
 
         var unrestricted = ServerFor(_ => true);

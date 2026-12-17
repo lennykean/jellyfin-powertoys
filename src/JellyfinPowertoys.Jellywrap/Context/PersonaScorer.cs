@@ -15,7 +15,7 @@ internal static class PersonaScorer
         new Rule("night-owl", "The Night Owl", m => m.NightShare / 0.35, (_, _) => "Your best viewing happens after dark."),
         new Rule("early-bird", "The Early Bird", m => m.EarlyShare / 0.20, (_, _) => "You start the day with the screen on."),
         new Rule("weekend-warrior", "The Weekend Warrior", m => m.WeekendShare / 0.55, (_, _) => "Saturdays and Sundays are prime time."),
-        new Rule("daily-ritualist", "The Daily Ritualist", m => m.Streak / 30.0, (_, _) => "Jellyfin is part of every day."),
+        new Rule("daily-ritualist", "The Daily Ritualist", m => m.Streak / 30.0, (_, _) => "{brand} is part of every day."),
         new Rule("binger", "The Binger", m => m.BingeEpisodes / 5.0, (_, _) => "One more episode? Always.", s => s.BingeSeries),
         new Rule("superfan", "The Superfan", m => m.TopTitleShare / 0.25, (_, _) => "One title owned your year.", s => s.TopTitle),
         new Rule("completionist", "The Completionist", m => m.Started >= 20 ? m.CompletedShare / 0.90 : 0, (_, _) => "You finish what you start."),
@@ -26,7 +26,7 @@ internal static class PersonaScorer
         new Rule("genre-loyalist", "The Genre Loyalist", m => m.TopGenreShare / 0.45, (_, _) => "You know exactly what you like."),
         new Rule("explorer", "The Explorer", m => m.TopGenreShare < 0.25 ? m.GenresOverAnHour / 10.0 : 0, (_, _) => "No genre can hold you."),
         new Rule("cinephile", "The Cinephile", m => m.MovieShare >= 0.60 ? m.MoviesCompleted / 40.0 : 0, (_, _) => "Movies are your medium."),
-        new Rule("audiophile", "The Audiophile", m => m.MusicMinutes >= 600 ? m.MusicShare / 0.50 : 0, (_, _) => "Your Jellyfin sounds as good as it looks."),
+        new Rule("audiophile", "The Audiophile", m => m.MusicMinutes >= 600 ? m.MusicShare / 0.50 : 0, (_, _) => "Your {brand} sounds as good as it looks."),
     ];
 
     private static readonly Rule[] _kid =
@@ -52,12 +52,12 @@ internal static class PersonaScorer
         new Rule("music-star", "The Music Star", m => m.MusicMinutes >= 300 ? m.MusicShare / 0.40 : 0, (_, _) => "You love to sing and dance!"),
     ];
 
-    public static Persona Pick(PersonaMetrics metrics, bool isKid, PersonaSubjects subjects)
+    public static Persona Pick(PersonaMetrics metrics, bool isKid, PersonaSubjects subjects, Brand brand)
     {
         var fallback = isKid ? _happy : _casual;
         if (metrics.TotalMinutes < MinMinutes)
         {
-            return Make(fallback, 0, null, metrics, subjects);
+            return Make(fallback, 0, null, metrics, subjects, brand);
         }
 
         var scores = (isKid ? _kid : _adult)
@@ -66,8 +66,8 @@ internal static class PersonaScorer
             .ToList();
         var best = scores[0];
         return best.Score >= 1
-            ? Make(best.Rule, best.Score, scores.Skip(1).FirstOrDefault(s => s.Score > 0).Rule?.Name, metrics, subjects)
-            : Make(fallback, 0, scores.FirstOrDefault(s => s.Score > 0).Rule?.Name, metrics, subjects);
+            ? Make(best.Rule, best.Score, scores.Skip(1).FirstOrDefault(s => s.Score > 0).Rule?.Name, metrics, subjects, brand)
+            : Make(fallback, 0, scores.FirstOrDefault(s => s.Score > 0).Rule?.Name, metrics, subjects, brand);
     }
 
     private static string ReplayChampionOneLiner(TitleRef? subject)
@@ -81,10 +81,10 @@ internal static class PersonaScorer
         return $"You watched {title} {subject.Completions} times!";
     }
 
-    private static Persona Make(Rule rule, double score, string? runnerUp, PersonaMetrics metrics, PersonaSubjects subjects)
+    private static Persona Make(Rule rule, double score, string? runnerUp, PersonaMetrics metrics, PersonaSubjects subjects, Brand brand)
     {
         var subject = rule.Subject?.Invoke(subjects);
-        return new Persona(rule.Id, rule.Name, rule.OneLiner(metrics, subject), score, runnerUp, subject);
+        return new Persona(rule.Id, rule.Name, rule.OneLiner(metrics, subject).Replace("{brand}", brand.Name, StringComparison.Ordinal), score, runnerUp, subject);
     }
 
     private sealed record Rule(

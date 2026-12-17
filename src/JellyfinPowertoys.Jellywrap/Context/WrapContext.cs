@@ -12,4 +12,5 @@ internal sealed record WrapContext(
     IReadOnlyList<UserStats> Users,
     GroupStats Groups,
     UserStats? Me,
-    Comparisons? Compare);
+    Comparisons? Compare,
+    Brand Brand);

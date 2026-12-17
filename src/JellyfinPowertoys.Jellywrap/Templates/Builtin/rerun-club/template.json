@@ -154,7 +154,7 @@
             { "id": "tv-legs", "type": "image", "src": "img/tv-legs.svg", "x": 439, "y": 859, "width": 1042, "height": 92, "fit": "fill" },
             { "id": "cabinet", "type": "effect", "effect": "wood", "x": 300, "y": 60, "width": 1320, "height": 820, "radius": 112 },
             { "id": "tv-front", "type": "image", "src": "img/tv-front.svg", "x": 351, "y": 111, "width": 1218, "height": 730, "fit": "fill" },
-            { "id": "brand", "type": "text", "text": "JELLYWRAP", "x": 960, "y": 822, "size": 32, "font": "b", "color": "walnut", "align": "center" },
+            { "id": "brand", "type": "text", "text": "{{brand.wrap | upper}}", "x": 960, "y": 822, "size": 32, "font": "b", "color": "walnut", "align": "center" },
             {
               "id": "picture",
               "type": "group",
@@ -188,7 +188,7 @@
                     {
                       "id": "t",
                       "type": "text",
-                      "text": "your {{year}} on Jellyfin",
+                      "text": "your {{year}} on {{brand.name}}",
                       "x": 960,
                       "y": 560,
                       "size": 76,
@@ -378,7 +378,7 @@
             {
               "id": "t",
               "type": "text",
-              "text": "{{unit}} with Jellyfin{{hasDays | then:\" —\",\".\"}}",
+              "text": "{{unit}} with {{brand.name}}{{hasDays | then:\" —\",\".\"}}",
               "x": 380,
               "y": 800,
               "size": 116,
@@ -2508,7 +2508,7 @@
         { "id": "tv-legs", "type": "image", "src": "img/tv-legs.svg", "x": 439, "y": 859, "width": 1042, "height": 92, "fit": "fill" },
         { "id": "cabinet", "type": "effect", "effect": "wood", "x": 300, "y": 60, "width": 1320, "height": 820, "radius": 112 },
         { "id": "tv-front", "type": "image", "src": "img/tv-front.svg", "x": 351, "y": 111, "width": 1218, "height": 730, "fit": "fill" },
-        { "id": "brand", "type": "text", "text": "JELLYWRAP", "x": 960, "y": 822, "size": 32, "font": "b", "color": "walnut", "align": "center" },
+        { "id": "brand", "type": "text", "text": "{{brand.wrap | upper}}", "x": 960, "y": 822, "size": 32, "font": "b", "color": "walnut", "align": "center" },
         {
           "id": "picture",
           "type": "group",
@@ -2599,8 +2599,8 @@
                 {
                   "id": "picture",
                   "children": [
-                    { "id": "name", "children": [{ "id": "t", "text": "{{server.possessive}}", "fit": "title", "size2": 100, "y2": 445 }] },
-                    { "id": "year", "children": [{ "id": "t", "text": "{{year}} on Jellyfin" }] }
+                    { "id": "name", "children": [{ "id": "t", "text": "{{brand.wrap}}", "fit": "title", "size2": 100, "y2": 445 }] },
+                    { "id": "year", "children": [{ "id": "t", "text": "{{year}}" }] }
                   ]
                 }
               ]

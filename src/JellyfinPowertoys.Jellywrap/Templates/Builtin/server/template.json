@@ -37,7 +37,7 @@
           "fit": "line",
           "maxWidth": 1600,
           "in": "fade-up",
-          "text": "{{server.possessive}} {{year}} on Jellyfin"
+          "text": "{{brand.wrap}} {{year}}"
         }
       ]
     },

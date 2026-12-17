@@ -15,4 +15,6 @@ public class PluginConfiguration : BasePluginConfiguration
     public string? CustomTemplateFolder { get; set; }
     public int? LastGeneratedYear { get; set; }
     public int? ForceYear { get; set; }
+    public string? BrandName { get; set; }
+    public string? WrapName { get; set; }
 }

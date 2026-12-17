@@ -4,6 +4,9 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
+using JellyfinPowertoys.Jellywrap.Configuration;
+using JellyfinPowertoys.Jellywrap.Context;
+
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Library;
@@ -17,10 +20,12 @@ namespace JellyfinPowertoys.Jellywrap.Library;
 public class JellywrapLibrary(
     ILibraryManager libraryManager,
     IFileSystem fileSystem,
-    IApplicationPaths applicationPaths)
+    IApplicationPaths applicationPaths,
+    PluginConfigurationStore configurationStore)
 {
-    private const string LibraryName = "Jellywrap";
     private const string PlaceholderFileName = ".jellywrap";
+
+    private string LibraryName => Brand.From(configurationStore.Current).Wrap;
 
     internal string RootPath => applicationPaths.GetJellywrapLibraryPath();
 
