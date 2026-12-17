@@ -16,4 +16,6 @@ internal sealed record WrapSource
     public required IReadOnlyList<MediaItem> Items { get; init; }
 
     public required Growth Growth { get; init; }
+
+    public Brand Brand { get; init; } = Brand.Default;
 }

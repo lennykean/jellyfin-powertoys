@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Jellyfin.Database.Implementations.Entities;
 
 using JellyfinPowertoys.Jellywrap.Configuration;
+using JellyfinPowertoys.Jellywrap.Context;
 
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Library;
@@ -60,7 +61,7 @@ public class WrapPublisher(
 
         var video = await PublishAsync(
             folder,
-            $"{owner.Username}'s {year} Jellywrap",
+            $"{owner.Username}'s {year} {Brand.From(configurationStore.Current).Wrap}",
             year,
             wrap,
             [savedOwner],
@@ -90,7 +91,7 @@ public class WrapPublisher(
 
         var video = await PublishAsync(
             folder,
-            $"Our {year} Jellywrap",
+            $"{Brand.From(configurationStore.Current).Wrap} {year}",
             year,
             wrap,
             users,

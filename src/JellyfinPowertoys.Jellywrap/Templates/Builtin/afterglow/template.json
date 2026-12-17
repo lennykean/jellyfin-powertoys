@@ -150,7 +150,7 @@
           "type": "group",
           "animate": [{ "preset": "drift", "args": { "dph": 0 } }],
           "children": [
-            { "id": "brand", "type": "text", "text": "JELLYWRAP", "x": 960, "y": 200, "size": 32, "font": "m8", "color": "aqua", "align": "center", "letterSpacing": 10 }
+            { "id": "brand", "type": "text", "text": "{{brand.wrap | upper}}", "x": 960, "y": 200, "size": 32, "font": "m8", "color": "aqua", "align": "center", "letterSpacing": 10 }
           ]
         },
         {
@@ -183,7 +183,7 @@
             {
               "id": "year",
               "type": "text",
-              "text": "your {{year}} on Jellyfin",
+              "text": "your {{year}} on {{brand.name}}",
               "x": 960,
               "y": 560,
               "size": 96,
@@ -471,7 +471,7 @@
             {
               "id": "unit",
               "type": "text",
-              "text": "{{unit}} with Jellyfin{{hasDays | then:\" —\",\".\"}}",
+              "text": "{{unit}} with {{brand.name}}{{hasDays | then:\" —\",\".\"}}",
               "x": 960,
               "y": 800,
               "size": 88,
@@ -3542,8 +3542,8 @@
       "slides": {
         "intro": {
           "elements": [
-            { "id": "name-g", "children": [{ "id": "name", "text": "{{server.possessive}}", "fit": "title", "size2": 110, "y2": 435 }] },
-            { "id": "year-g", "children": [{ "id": "year", "text": "{{year}} on Jellyfin" }] }
+            { "id": "name-g", "children": [{ "id": "name", "text": "{{brand.wrap}}", "fit": "title", "size2": 110, "y2": 435 }] },
+            { "id": "year-g", "children": [{ "id": "year", "text": "{{year}}" }] }
           ]
         },
         "totals": {

@@ -226,7 +226,7 @@
                 { "id": "hole", "type": "shape", "shape": "circle", "x": 0, "y": 0, "radius": 14.3, "fill": "sleeve" }
               ]
             },
-            { "id": "jw", "type": "text", "text": "JELLYWRAP", "x": 136, "y": 168, "size": 40, "font": "nar", "color": "rust", "letterSpacing": 4 },
+            { "id": "jw", "type": "text", "text": "{{brand.wrap | upper}}", "x": 136, "y": 168, "size": 40, "font": "nar", "color": "rust", "letterSpacing": 4 },
             {
               "id": "l1",
               "type": "text",
@@ -262,7 +262,7 @@
             {
               "id": "l3",
               "type": "text",
-              "text": "on Jellyfin",
+              "text": "on {{brand.name}}",
               "x": 132,
               "y": 830,
               "size": 134,
@@ -498,7 +498,7 @@
             {
               "id": "unit",
               "type": "text",
-              "text": "{{unit}} with Jellyfin{{hasDays | then:\" —\",\".\"}}",
+              "text": "{{unit}} with {{brand.name}}{{hasDays | then:\" —\",\".\"}}",
               "x": 96,
               "y": 870,
               "size": 110,
@@ -3709,7 +3709,7 @@
       },
       "slides": {
         "intro": {
-          "vars": { "l1": "{{server.possessive}}", "l2": "{{year}}", "dl": "{{server.name | upper}} · {{year}}" }
+          "vars": { "l1": "{{brand.wrap}}", "l2": "{{year}}", "dl": "{{server.name | upper}} · {{year}}" }
         },
         "totals": {
           "background": "orange",

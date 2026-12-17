@@ -319,7 +319,7 @@
               ]
             },
             { "id": "yr", "type": "text", "text": "YOUR {{year}}", "x": 200, "y": 700, "size": 200, "font": "anton", "color": "bone", "in": { "preset": "flick", "at": 2.0 } },
-            { "id": "on", "type": "text", "text": "ON JELLYFIN", "x": 200, "y": 900, "size": 200, "font": "anton", "color": "bone", "in": { "preset": "flick", "at": 2.4 } },
+            { "id": "on", "type": "text", "text": "ON {{brand.name | upper}}", "x": 200, "y": 900, "size": 200, "font": "anton", "color": "bone", "in": { "preset": "flick", "at": 2.4 } },
             {
               "id": "since",
               "type": "group",
@@ -534,7 +534,7 @@
             {
               "id": "unit",
               "type": "text",
-              "text": "{{unit | upper}} WITH JELLYFIN{{hasDays | then:\" —\",\".\"}}",
+              "text": "{{unit | upper}} WITH {{brand.name | upper}}{{hasDays | then:\" —\",\".\"}}",
               "x": 200,
               "y": 800,
               "size": 110,
@@ -6387,7 +6387,7 @@
                     {
                       "id": "nameT",
                       "type": "text",
-                      "text": "{{server.possessive | upper}}",
+                      "text": "{{brand.wrap | upper}}",
                       "x": 200,
                       "y": 500,
                       "size": 200,
@@ -6413,7 +6413,7 @@
                   ]
                 },
                 { "id": "yr", "type": "text", "text": "{{year}}", "x": 200, "y": 700, "size": 200, "font": "anton", "color": "bone", "in": { "preset": "flick", "at": 2.0 } },
-                { "id": "on", "type": "text", "text": "ON JELLYFIN", "x": 200, "y": 900, "size": 200, "font": "anton", "color": "bone", "in": { "preset": "flick", "at": 2.4 } },
+                { "id": "on", "type": "text", "text": "ON {{brand.name | upper}}", "x": 200, "y": 900, "size": 200, "font": "anton", "color": "bone", "in": { "preset": "flick", "at": 2.4 } },
                 {
                   "id": "since",
                   "type": "group",

@@ -177,7 +177,7 @@
             {
               "id": "t",
               "type": "text",
-              "text": "your {{year}} on Jellyfin",
+              "text": "your {{year}} on {{brand.name}}",
               "x": 960,
               "y": 578,
               "size": 100,
@@ -199,7 +199,7 @@
             {
               "id": "t",
               "type": "text",
-              "text": "JELLYWRAP",
+              "text": "{{brand.wrap | upper}}",
               "x": 960,
               "y": 700,
               "size": 52,
@@ -342,7 +342,7 @@
             {
               "id": "t",
               "type": "text",
-              "text": "{{hasDays | then:\"hours with Jellyfin —\",\"hours with Jellyfin.\"}}",
+              "text": "hours with {{brand.name}}{{hasDays | then:\" —\",\".\"}}",
               "x": 960,
               "y": 792,
               "size": 96,
@@ -2868,8 +2868,8 @@
       "slides": {
         "intro": {
           "elements": [
-            { "id": "card", "children": [{ "id": "name", "text": "{{server.possessive}}", "fit": "title", "size2": 96, "y2": 420 }] },
-            { "id": "year", "children": [{ "id": "t", "text": "{{year}} on Jellyfin" }] }
+            { "id": "card", "children": [{ "id": "name", "text": "{{brand.wrap}}", "fit": "title", "size2": 96, "y2": 420 }] },
+            { "id": "year", "children": [{ "id": "t", "text": "{{year}}" }] }
           ]
         },
         "totals": {

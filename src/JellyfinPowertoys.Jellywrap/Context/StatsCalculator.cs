@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace JellyfinPowertoys.Jellywrap.Context;
 
-internal sealed class StatsCalculator(ItemIndex itemIndex, int year, Func<MediaItem, bool> isVisible)
+internal sealed class StatsCalculator(ItemIndex itemIndex, int year, Func<MediaItem, bool> isVisible, Brand brand)
 {
     private const double SecondsPerMinute = 60;
     private const double SecondsPerHour = 3600;
@@ -80,7 +80,7 @@ internal sealed class StatsCalculator(ItemIndex itemIndex, int year, Func<MediaI
             replayed is null ? null : ReplayedTitle(replayed, shown),
             NewVsClassic(plays, titles),
             Music(plays, shown),
-            PersonaScorer.Pick(metrics, isKid, subjects),
+            PersonaScorer.Pick(metrics, isKid, subjects, brand),
             metrics);
     }
 
