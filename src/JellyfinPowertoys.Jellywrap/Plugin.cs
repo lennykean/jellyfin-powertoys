@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 
 using JellyfinPowertoys.Jellywrap.Configuration;
+using JellyfinPowertoys.Jellywrap.Context;
 using JellyfinPowertoys.Jellywrap.Library;
 
 using MediaBrowser.Common.Configuration;
@@ -45,6 +46,9 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
         yield return new PluginPageInfo()
         {
             Name = "Jellywrap",
+            DisplayName = Brand.From(Configuration).Wrap,
+            EnableInMainMenu = true,
+            MenuIcon = "celebration",
             EmbeddedResourcePath = $"{GetType().Namespace}.Configuration.configPage.html"
         };
     }
